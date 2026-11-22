@@ -7,6 +7,7 @@ random.seed(42)
 
 project = Path(__file__).resolve().parents[1]
 output_file = project / "data" / "orders.jsonl"
+output_file.parent.mkdir(parents=True, exist_ok=True)
 
 cities = ["Chicago", "Austin", "Seattle", "Boston", "Denver"]
 payments = ["card", "paypal", "gift_card"]
