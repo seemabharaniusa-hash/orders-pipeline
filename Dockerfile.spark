@@ -1,0 +1,12 @@
+FROM apache/spark:4.3.0-scala2.13-java17-python3-ubuntu
+
+USER root
+WORKDIR /opt/project
+
+COPY scripts/process_orders.py /opt/project/scripts/process_orders.py
+
+ENV HOME=/tmp
+
+USER spark
+
+ENTRYPOINT ["/opt/spark/bin/spark-submit", "--master", "local[*]", "--conf", "spark.jars.ivy=/tmp/.ivy2.5.2", "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.3.0", "/opt/project/scripts/process_orders.py"]
